@@ -24,3 +24,64 @@ AVA Datasets/
 # History data
 prediction_history.json
 detection_history.json
+
+# ========================
+# 1. 模型权重与大文件 (严禁上传)
+# ========================
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
+*.h5
+checkpoints/
+weights/
+models/
+
+# ========================
+# 2. 数据集与生成结果
+# ========================
+dataset/
+data/
+datasets/
+outputs/
+results/
+predictions/
+generated_images/
+*.zip
+*.tar.gz
+
+# ========================
+# 3. Python 缓存与虚拟环境
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+env/
+.env
+.Python
+pip-log.txt
+
+# ========================
+# 4. IDE 编辑器配置
+# ========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ========================
+# 5. 训练日志与临时文件
+# ========================
+runs/
+logs/
+wandb/
+tensorboard/
+*.log
+*.tmp
