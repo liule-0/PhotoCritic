@@ -1,0 +1,408 @@
+{
+  "overall": {
+    "label": "总体",
+    "good": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\208653.jpg",
+        "name": "208653.jpg",
+        "score": 9.54
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\3736.jpg",
+        "name": "3736.jpg",
+        "score": 9.41
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\887735.jpg",
+        "name": "887735.jpg",
+        "score": 9.18
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\771397.jpg",
+        "name": "771397.jpg",
+        "score": 9.16
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\305253.jpg",
+        "name": "305253.jpg",
+        "score": 9.15
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\894.jpg",
+        "name": "894.jpg",
+        "score": 9.11
+      }
+    ],
+    "poor": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\219364.jpg",
+        "name": "219364.jpg",
+        "score": 2.69
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\151844.jpg",
+        "name": "151844.jpg",
+        "score": 2.79
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\864584.jpg",
+        "name": "864584.jpg",
+        "score": 2.87
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\112790.jpg",
+        "name": "112790.jpg",
+        "score": 3.06
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\297841.jpg",
+        "name": "297841.jpg",
+        "score": 3.13
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\58243.jpg",
+        "name": "58243.jpg",
+        "score": 3.17
+      }
+    ]
+  },
+  "brightness": {
+    "label": "亮度",
+    "good": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\304039.jpg",
+        "name": "304039.jpg",
+        "score": 9.98
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\3229.jpg",
+        "name": "3229.jpg",
+        "score": 9.97
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\153387.jpg",
+        "name": "153387.jpg",
+        "score": 9.97
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\6055.jpg",
+        "name": "6055.jpg",
+        "score": 9.97
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\285402.jpg",
+        "name": "285402.jpg",
+        "score": 9.97
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\754277.jpg",
+        "name": "754277.jpg",
+        "score": 9.96
+      }
+    ],
+    "poor": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\316365.jpg",
+        "name": "316365.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\112790.jpg",
+        "name": "112790.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\200188.jpg",
+        "name": "200188.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\282580.jpg",
+        "name": "282580.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\29651.jpg",
+        "name": "29651.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\17486.jpg",
+        "name": "17486.jpg",
+        "score": 1.0
+      }
+    ]
+  },
+  "colorfulness": {
+    "label": "色彩",
+    "good": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\89275.jpg",
+        "name": "89275.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\205730.jpg",
+        "name": "205730.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\564143.jpg",
+        "name": "564143.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\518900.jpg",
+        "name": "518900.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\661196.jpg",
+        "name": "661196.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\655699.jpg",
+        "name": "655699.jpg",
+        "score": 10.0
+      }
+    ],
+    "poor": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\663086.jpg",
+        "name": "663086.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\7669.jpg",
+        "name": "7669.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\50276.jpg",
+        "name": "50276.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\668282.jpg",
+        "name": "668282.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\2217.jpg",
+        "name": "2217.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\58462.jpg",
+        "name": "58462.jpg",
+        "score": 1.0
+      }
+    ]
+  },
+  "sharpness": {
+    "label": "清晰度",
+    "good": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\89275.jpg",
+        "name": "89275.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\205730.jpg",
+        "name": "205730.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\202730.jpg",
+        "name": "202730.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\895743.jpg",
+        "name": "895743.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\564143.jpg",
+        "name": "564143.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\838344.jpg",
+        "name": "838344.jpg",
+        "score": 10.0
+      }
+    ],
+    "poor": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\636233.jpg",
+        "name": "636233.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\21753.jpg",
+        "name": "21753.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\29026.jpg",
+        "name": "29026.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\75090.jpg",
+        "name": "75090.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\765641.jpg",
+        "name": "765641.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\112790.jpg",
+        "name": "112790.jpg",
+        "score": 1.0
+      }
+    ]
+  },
+  "contrast": {
+    "label": "对比度",
+    "good": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\19691.jpg",
+        "name": "19691.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\102357.jpg",
+        "name": "102357.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\101800.jpg",
+        "name": "101800.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\19770.jpg",
+        "name": "19770.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\22955.jpg",
+        "name": "22955.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\921217.jpg",
+        "name": "921217.jpg",
+        "score": 10.0
+      }
+    ],
+    "poor": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\112790.jpg",
+        "name": "112790.jpg",
+        "score": 1.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\151844.jpg",
+        "name": "151844.jpg",
+        "score": 1.33
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\864584.jpg",
+        "name": "864584.jpg",
+        "score": 1.47
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\295801.jpg",
+        "name": "295801.jpg",
+        "score": 1.53
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\29651.jpg",
+        "name": "29651.jpg",
+        "score": 1.58
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\112544.jpg",
+        "name": "112544.jpg",
+        "score": 1.68
+      }
+    ]
+  },
+  "composition": {
+    "label": "构图",
+    "good": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\584548.jpg",
+        "name": "584548.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\900469.jpg",
+        "name": "900469.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\731046.jpg",
+        "name": "731046.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\922408.jpg",
+        "name": "922408.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\623606.jpg",
+        "name": "623606.jpg",
+        "score": 10.0
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\933345.jpg",
+        "name": "933345.jpg",
+        "score": 10.0
+      }
+    ],
+    "poor": [
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\21127.jpg",
+        "name": "21127.jpg",
+        "score": 7.04
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\235359.jpg",
+        "name": "235359.jpg",
+        "score": 7.14
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\279565.jpg",
+        "name": "279565.jpg",
+        "score": 7.15
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\744069.jpg",
+        "name": "744069.jpg",
+        "score": 7.15
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\749456.jpg",
+        "name": "749456.jpg",
+        "score": 7.22
+      },
+      {
+        "path": "I:\\PhotoCritic\\AVA Datasets\\AVA\\364861.jpg",
+        "name": "364861.jpg",
+        "score": 7.42
+      }
+    ]
+  },
+  "_meta": {
+    "total_analyzed": 800,
+    "description": "基于AVA数据集采样的案例库，每个维度展示6张最高分和6张最低分图片"
+  }
+}

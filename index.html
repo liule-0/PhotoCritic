@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhotoCritic</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f6f8;color:#333;padding:40px 16px;display:flex;justify-content:center}
+.container{max-width:720px;width:100%}
+h1{font-size:22px;margin-bottom:2px}
+.subtitle{color:#888;font-size:13px;margin-bottom:20px}
+
+/* 顶部导航 */
+.nav{display:flex;gap:0;margin-bottom:16px;background:#f0f2f5;border-radius:6px;padding:3px}
+.nav-btn{flex:1;padding:8px 0;text-align:center;border:none;background:transparent;border-radius:5px;cursor:pointer;font-size:14px;font-weight:500;color:#888;transition:.15s}
+.nav-btn.active{background:#fff;color:#1a73e8;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.nav-btn:hover:not(.active){color:#555}
+.page{display:none}.page.active{display:block}
+
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.06);padding:20px 24px;margin-bottom:14px}
+
+/* 输入 */
+.input-row{display:flex;gap:8px;border:1px solid #ddd;border-radius:6px;background:#fff;transition:border-color .15s}
+.input-row:focus-within{border-color:#1a73e8;box-shadow:0 0 0 3px rgba(26,115,232,.1)}
+.input-row input{flex:1;padding:10px 12px;border:none;background:transparent;font-size:14px;outline:none;font-family:monospace}
+.input-row input::placeholder{color:#bbb;font-family:inherit;font-size:13px}
+.input-row .btn-browse{padding:10px 16px;border:none;background:#f7f8fa;cursor:pointer;font-size:13px;color:#555;font-weight:500;border-left:1px solid #ddd;white-space:nowrap}
+.input-row .btn-browse:hover{background:#eee}
+.drag-hint{font-size:12px;color:#bbb;margin-top:5px}
+.tab-content{display:none}.tab-content.active{display:block}
+.predict-tabs{display:flex;gap:8px;margin-bottom:14px}
+.predict-tabs .ptab{padding:6px 16px;border:1px solid #ddd;border-radius:5px;background:transparent;cursor:pointer;font-size:13px;color:#888}
+.predict-tabs .ptab.active{background:#1a73e8;color:#fff;border-color:#1a73e8}
+
+.params{display:flex;gap:10px;margin-top:14px}
+.params .field{flex:1}
+.params label{display:block;font-size:12px;font-weight:600;color:#777;margin-bottom:3px}
+.params input,.params select{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:5px;font-size:13px;background:#fff}
+.params input:focus,.params select:focus{outline:none;border-color:#1a73e8;box-shadow:0 0 0 3px rgba(26,115,232,.1)}
+
+.btn-run{width:100%;padding:10px;margin-top:16px;border:none;border-radius:6px;background:#1a73e8;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.btn-run:hover{background:#1557b0}.btn-run:disabled{background:#a0c4ff;cursor:not-allowed}
+.btn-run.loading{background:#a0c4ff;pointer-events:none}
+.btn-run.loading::after{content:"运行中...";display:inline-block;animation:dot .8s steps(4) infinite}
+@keyframes dot{0%{content:"运行中"}25%{content:"运行中."}50%{content:"运行中.."}75%{content:"运行中..."}}
+
+/* 结果 */
+.result-area{display:none}.result-area.show{display:block}
+.result-img-box{background:#f8f9fa;border-radius:8px;overflow:hidden;text-align:center;max-height:360px;display:flex;align-items:center;justify-content:center}
+.result-img-box img{max-width:100%;max-height:360px;object-fit:contain}
+.score-hero{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#f0f6ff;border-radius:8px;margin:10px 0;border-left:3px solid #1a73e8}
+.score-hero-num{font-size:30px;font-weight:700;color:#1a73e8;line-height:1}
+.score-hero-label{font-size:13px;color:#555}
+.score-hero-range{font-size:11px;color:#aaa;margin-top:2px}
+
+.dim-chart{margin:10px 0}
+.dim-item{margin-bottom:12px}
+.dim-row{display:flex;align-items:center;gap:6px}
+.dim-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.dim-label{width:40px;font-size:12px;font-weight:500;color:#666;text-align:right;flex-shrink:0}
+.dim-bar-bg{flex:1;height:16px;background:#f0f0f0;border-radius:8px;overflow:hidden}
+.dim-bar{height:100%;border-radius:8px;transition:width .6s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;min-width:28px}
+.dim-bar-val{font-size:10px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.dim-advice{font-size:12px;color:#777;margin:2px 0 0 64px;line-height:1.4}
+.result-path{font-size:11px;color:#999;word-break:break-all;padding:5px 8px;background:#f5f5f5;border-radius:4px;margin-bottom:8px}
+.output-box{background:#1e1e2e;color:#cdd6f4;border-radius:6px;padding:12px 14px;font-family:"Cascadia Code",monospace;font-size:12px;line-height:1.5;min-height:50px;max-height:260px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
+.output-box:empty::before{content:"等待运行...";color:#666;font-style:italic}
+.output-box.ok{border-left:3px solid #4caf50}.output-box.err{border-left:3px solid #f44336}
+.batch-links{margin:8px 0;display:flex;gap:10px}
+.batch-links a{padding:6px 14px;background:#f0f6ff;border-radius:5px;text-decoration:none;font-size:13px;color:#1a73e8;font-weight:500}
+.batch-links a:hover{background:#e0edff}
+
+/* 案例库 */
+.dim-selector{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.dim-selector button{padding:5px 14px;border:1px solid #ddd;border-radius:5px;background:transparent;cursor:pointer;font-size:12px;color:#888}
+.dim-selector button.active{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.case-group{margin-bottom:18px}
+.case-group h3{font-size:14px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.case-group h3 .tag{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:500}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.case-card{background:#f8f9fa;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .15s;border:2px solid transparent}
+.case-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.case-card.selected{border-color:#1a73e8}
+.case-card img{width:100%;height:110px;object-fit:cover;display:block}
+.case-card-body{padding:6px 8px}
+.case-card-body .name{font-size:11px;color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.case-card-body .score{font-size:15px;font-weight:700;color:#1a73e8}
+.case-loading{text-align:center;padding:40px;color:#aaa;font-size:14px}
+
+/* 历史 */
+.history-empty{text-align:center;padding:40px;color:#aaa;font-size:14px}
+.history-table{width:100%;border-collapse:collapse;font-size:13px}
+.history-table th{padding:8px 10px;text-align:left;border-bottom:2px solid #eee;font-weight:600;color:#777;font-size:12px}
+.history-table td{padding:8px 10px;border-bottom:1px solid #f0f0f0}
+.history-table tr:hover td{background:#f8f9fa}
+.history-img{width:50px;height:50px;object-fit:cover;border-radius:4px;display:block}
+.history-score{font-weight:600;color:#1a73e8}
+.history-time{color:#aaa;font-size:12px}
+.history-more{text-align:center;padding:12px;color:#aaa;font-size:13px}
+.status{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.status .label{font-size:13px;font-weight:600;color:#555}
+.btn-clear{padding:2px 10px;background:transparent;border:1px solid #ddd;border-radius:4px;cursor:pointer;font-size:12px;color:#999}
+.btn-clear:hover{border-color:#bbb;color:#555}
+.btn-link{padding:2px 12px;background:#f0f6ff;border:1px solid #c4d8f5;border-radius:4px;cursor:pointer;font-size:12px;color:#1a73e8;font-weight:500}
+.btn-link:hover{background:#e0edff}
+.hidden{display:none}
+
+/* 对比模态框 */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:1000;overflow-y:auto;padding:30px 16px}
+.modal-overlay.show{display:block}
+.modal-box{background:#fff;border-radius:12px;max-width:800px;margin:0 auto;padding:24px;box-shadow:0 8px 40px rgba(0,0,0,.2)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-header h2{font-size:18px;font-weight:700}
+.modal-close{padding:4px 12px;border:none;background:#f5f5f5;border-radius:5px;cursor:pointer;font-size:18px;color:#999;line-height:1}
+.modal-close:hover{background:#eee;color:#555}
+.modal-comp-section{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #f0f0f0}
+.modal-comp-section:last-child{border-bottom:none}
+.modal-comp-title{font-size:15px;font-weight:600;color:#555;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.modal-comp-desc{font-size:12px;color:#999;margin-bottom:8px}
+.modal-comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.modal-comp-card{border-radius:8px;overflow:hidden;border:1px solid #eee;cursor:pointer;transition:box-shadow .15s}
+.modal-comp-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.modal-comp-card img{width:100%;height:110px;object-fit:cover;display:block}
+.modal-comp-card .modal-score{font-size:13px;font-weight:700;color:#1a73e8;padding:4px 8px;text-align:center}
+.modal-comp-card .modal-name{font-size:10px;color:#999;text-align:center;padding:0 4px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 案例对比 */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:6px;margin-bottom:14px}
+.comp-card{border-radius:5px;overflow:hidden;background:#f8f9fa;border:1px solid #eee}
+.comp-card img{width:100%;height:80px;object-fit:cover;display:block}
+.comp-card .comp-score{font-size:11px;font-weight:600;color:#1a73e8;padding:2px 6px;text-align:center}
+.comp-section{margin-bottom:6px}
+.comp-section .comp-title{font-size:13px;font-weight:600;color:#555;display:flex;align-items:center;gap:6px}
+.comp-section .comp-title .comp-badge{font-size:11px;padding:1px 8px;border-radius:4px;color:#fff;font-weight:500}
+.comp-section .comp-desc{font-size:12px;color:#999;margin:2px 0 4px 0}
+
+/* 图片预览 */
+.preview-box{display:none;margin-top:10px;border-radius:8px;overflow:hidden;background:#f8f9fa;border:1px solid #e0e0e0}
+.preview-box.show{display:block}
+.preview-box .preview-img{max-width:100%;max-height:200px;display:block;margin:0 auto;object-fit:contain}
+.preview-status{padding:6px 12px;font-size:12px;display:flex;align-items:center;gap:5px}
+.preview-status.ok{background:#e8f5e9;color:#2e7d32}
+.preview-status.err{background:#fbe9e7;color:#c62828}
+.preview-status.loading{background:#fff8e1;color:#f57f17}
+.preview-status .p-icon{font-size:14px}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🖼️ PhotoCritic</h1>
+  <div class="subtitle">图片美学多维评分 · 案例对照 · 检测记录</div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="switchPage('predict')">📷 检测</button>
+    <button class="nav-btn" onclick="switchPage('history')">📜 历史</button>
+  </div>
+
+  <!-- ==================== 检测页 ==================== -->
+  <div id="page-predict" class="page active">
+    <div class="card">
+      <div class="predict-tabs">
+        <button class="ptab active" onclick="switchPredictMode('single')">单张</button>
+        <button class="ptab" onclick="switchPredictMode('batch')">批量</button>
+      </div>
+      <!-- 单张 -->
+      <div id="ptab-single" class="tab-content active">
+        <div class="input-row">
+          <input type="text" id="single-path" placeholder="粘贴或输入图片路径">
+          <button class="btn-browse" onclick="pickFile()">浏览</button>
+        </div>
+        <div class="drag-hint">或将图片拖到输入框</div>
+        <input type="file" id="file-picker" class="hidden" accept="image/*" onchange="onFilePick(event)">
+        <!-- 图片预览 -->
+        <div class="preview-box" id="preview-box">
+          <img class="preview-img" id="preview-img" src="" alt="预览">
+          <div class="preview-status" id="preview-status"></div>
+        </div>
+      </div>
+      <!-- 批量 -->
+      <div id="ptab-batch" class="tab-content">
+        <div class="input-row">
+          <input type="text" id="batch-path" placeholder="粘贴或输入目录路径">
+          <button class="btn-browse" onclick="pickDir()">浏览</button>
+        </div>
+        <div class="drag-hint">或将文件夹拖到输入框</div>
+        <input type="file" id="dir-picker" class="hidden" webkitdirectory multiple onchange="onDirPick(event)">
+        <div style="margin-top:10px">
+          <label style="font-size:12px;font-weight:600;color:#777;display:block;margin-bottom:3px">输出文件名</label>
+          <input type="text" id="batch-output" value="batch_result.txt" style="width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:5px;font-size:13px">
+        </div>
+      </div>
+
+      <div class="params">
+        <div class="field"><label>模型</label><input type="text" id="checkpoint" value="checkpoints/best_model.pth"></div>
+        <div class="field"><label>骨干网络</label>
+          <select id="backbone">
+            <option value="resnet50">ResNet50</option>
+            <option value="efficientnet_b3">EfficientNet-B3</option>
+            <option value="convnext_tiny">ConvNeXt-Tiny</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-run" id="btn-run" onclick="run()">▶ 开始检测</button>
+    </div>
+
+    <!-- 检测结果 -->
+    <div class="card result-area" id="result-area">
+      <div class="status">
+        <span class="label">📟 结果</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn-link" id="btn-compare" style="display:none" onclick="showComparisonModal()">📖 对比案例图</button>
+          <button class="btn-clear" onclick="clearResult()">清空</button>
+        </div>
+      </div>
+      <div id="result-single">
+        <div class="result-img-box"><img id="result-img" src="" alt="预览"></div>
+        <div class="score-hero">
+          <div class="score-hero-num" id="result-score">-</div>
+          <div><div class="score-hero-label">总体美学评分</div><div class="score-hero-range">1.0 ~ 10.0</div></div>
+        </div>
+        <div class="dim-chart" id="dim-chart"></div>
+        <div class="result-path" id="result-path"></div>
+        <div class="output-box" id="output-single"></div>
+      </div>
+      <div id="result-batch">
+        <div class="output-box" id="output-batch"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 历史页 ==================== -->
+  <div id="page-history" class="page">
+    <div class="card">
+      <div class="status">
+        <span class="label">📜 检测历史</span>
+        <button class="btn-clear" onclick="clearHistory()">清空记录</button>
+      </div>
+      <div id="history-content"><div class="history-empty">暂无检测记录</div></div>
+    </div>
+  </div>
+</div>
+
+  <!-- ==================== 对比案例模态框 ==================== -->
+  <div class="modal-overlay" id="modal-compare" onclick="if(event.target===this)closeComparisonModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📖 案例对比参考</h2>
+        <button class="modal-close" onclick="closeComparisonModal()">✕</button>
+      </div>
+      <div id="modal-compare-content"></div>
+    </div>
+  </div>
+
+<script>
+// ===== 状态 =====
+let currentPage = "predict"
+let predictMode = "single"
+let lastComparisons = null
+
+// ===== 页面切换 =====
+function switchPage(p) {
+  currentPage = p
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.textContent.includes(p === "predict" ? "检测" : "历史")))
+  document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.id === "page-" + p))
+  if (p === "history") loadHistory()
+}
+
+function switchPredictMode(m) {
+  predictMode = m
+  document.querySelectorAll(".ptab").forEach(b => b.classList.toggle("active", b.textContent.includes(m === "single" ? "单张" : "批量")))
+  document.querySelectorAll(".tab-content").forEach(el => el.classList.toggle("active", el.id === "ptab-" + m))
+}
+
+// ===== 文件上传 =====
+async function uploadFile(file) {
+  const formData = new FormData()
+  formData.append("file", file)
+  const res = await fetch("/api/upload", { method: "POST", body: formData })
+  return await res.json()
+}
+
+// ===== 文件选择 =====
+function pickFile() { document.getElementById("file-picker").click() }
+function pickDir() { document.getElementById("dir-picker").click() }
+async function onFilePick(e) {
+  const f = e.target.files[0]; if(!f) return
+  const status = document.getElementById("preview-status")
+  const box = document.getElementById("preview-box")
+  status.className = "preview-status loading"
+  status.innerHTML = '<span class="p-icon">⏳</span> 上传文件中...'
+  box.classList.add("show")
+  try {
+    const data = await uploadFile(f)
+    if(data.ok) {
+      document.getElementById("single-path").value = data.path
+      updatePreview()
+    } else {
+      status.className = "preview-status err"
+      status.innerHTML = '<span class="p-icon">✗</span> 上传失败: ' + (data.error||"未知错误")
+    }
+  } catch(e) {
+    status.className = "preview-status err"
+    status.innerHTML = '<span class="p-icon">✗</span> 上传异常: ' + e.message
+  }
+}
+function onDirPick(e) {
+  const files = e.target.files; if(!files||!files.length) return
+  const first = files[0]
+  if(first.path && first.webkitRelativePath) document.getElementById("batch-path").value = first.path.slice(0, -first.webkitRelativePath.length)
+  e.target.value = ""
+}
+
+// ===== 拖拽 =====
+document.addEventListener("DOMContentLoaded",()=>{
+  ["single-path","batch-path"].forEach(id=>{
+    const el=document.getElementById(id); if(!el)return
+    const row=el.parentElement
+    row.addEventListener("dragover",e=>{e.preventDefault();row.style.borderColor="#1a73e8"})
+    row.addEventListener("dragleave",()=>{row.style.borderColor="#ddd"})
+    row.addEventListener("drop",async e=>{e.preventDefault();row.style.borderColor="#ddd";const f=e.dataTransfer.files[0];if(!f)return;if(id==="single-path"){const box=document.getElementById("preview-box");const status=document.getElementById("preview-status");box.classList.add("show");status.className="preview-status loading";status.innerHTML='<span class="p-icon">⏳</span> 上传文件中...';try{const data=await uploadFile(f);if(data.ok){el.value=data.path;updatePreview()}else{status.className="preview-status err";status.innerHTML='<span class="p-icon">✗</span> 上传失败: '+(data.error||"未知错误")}}catch(ex){status.className="preview-status err";status.innerHTML='<span class="p-icon">✗</span> 上传异常: '+ex.message}}})
+  })
+  // 输入框实时预览
+  document.getElementById("single-path").addEventListener("input",updatePreview)
+})
+
+// ===== 图片预览 =====
+function updatePreview(){
+  const box=document.getElementById("preview-box")
+  const img=document.getElementById("preview-img")
+  const status=document.getElementById("preview-status")
+  const path=document.getElementById("single-path").value.trim()
+  if(!path){box.classList.remove("show");return}
+  status.className="preview-status loading"
+  status.innerHTML='<span class="p-icon">⏳</span> 加载预览中...'
+  box.classList.add("show")
+  img.src="/api/image?path="+encodeURIComponent(path)
+  img.onload=function(){
+    status.className="preview-status ok"
+    status.innerHTML='<span class="p-icon">✓</span> 图片加载成功，路径正确 ✓'
+  }
+  img.onerror=function(){
+    status.className="preview-status err"
+    status.innerHTML='<span class="p-icon">✗</span> 无法加载图片，请检查路径是否正确'
+  }
+}
+
+// ===== 运行检测 =====
+async function run() {
+  const btn=document.getElementById("btn-run");btn.disabled=true;btn.classList.add("loading")
+  const p=new URLSearchParams()
+  p.set("mode",predictMode);p.set("checkpoint",document.getElementById("checkpoint").value.trim());p.set("backbone",document.getElementById("backbone").value)
+
+  if(predictMode==="single"){
+    const path=document.getElementById("single-path").value.trim()
+    if(!path){showError("请粘贴图片路径");btn.disabled=false;btn.classList.remove("loading");return}
+    p.set("image",path)
+  } else {
+    const dir=document.getElementById("batch-path").value.trim()
+    if(!dir){showError("请粘贴目录路径");btn.disabled=false;btn.classList.remove("loading");return}
+    p.set("image_dir",dir);p.set("output",document.getElementById("batch-output").value.trim()||"batch_result.txt")
+  }
+
+  try {
+    const res=await fetch("/api/predict",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p})
+    const data=await res.json()
+    const area=document.getElementById("result-area");area.classList.add("show")
+
+    if(!data.ok){
+      document.getElementById("result-single").style.display="none"
+      document.getElementById("result-batch").style.display="block"
+      const out=document.getElementById("output-batch");out.textContent=data.error||"失败";out.className="output-box err"
+    } else if(data.mode==="single"){
+      document.getElementById("result-single").style.display="block";document.getElementById("result-batch").style.display="none"
+      const out=document.getElementById("output-single");out.style.display="none"
+      document.getElementById("result-score").textContent=data.score!=null?data.score.toFixed(4):"?"
+      document.getElementById("result-path").textContent=data.image_path
+      if(data.analysis)renderDimChart(data.analysis)
+      if(data.case_comparisons)renderCaseComparisons(data.case_comparisons)
+      const img=document.getElementById("result-img")
+      img.src="/api/image?path="+encodeURIComponent(data.image_path)
+      img.onerror=function(){this.parentElement.innerHTML='<div style="padding:40px;color:#bbb">⚠ 无法加载图片</div>'}
+    } else {
+      document.getElementById("result-single").style.display="none";document.getElementById("result-batch").style.display="block"
+      const out=document.getElementById("output-batch");out.textContent=data.output;out.className="output-box ok"
+      if(data.report){
+        const links=document.createElement("div");links.className="batch-links"
+        links.innerHTML='<a href="/'+data.report+'" target="_blank">📊 查看 HTML 报告</a>'
+        out.parentElement.insertBefore(links,out)
+      }
+    }
+  } catch(e){showError("请求失败: "+e.message)}
+  finally{btn.disabled=false;btn.classList.remove("loading")}
+}
+
+function showError(m){const area=document.getElementById("result-area");area.classList.add("show");document.getElementById("result-single").style.display="none";document.getElementById("result-batch").style.display="block";const out=document.getElementById("output-batch");out.textContent="";out.className="output-box err";const errDiv=document.createElement("div");errDiv.style.cssText="padding:20px;text-align:center;color:#c62828";errDiv.innerHTML='<div style="font-size:40px;margin-bottom:8px">✗</div><div style="font-size:16px;font-weight:600">检测失败</div><div style="font-size:13px;color:#888;margin-top:6px">'+m+'</div>';out.appendChild(errDiv)}
+function clearResult(){document.getElementById("result-area").classList.remove("show");document.getElementById("result-single").style.display="none";document.getElementById("result-batch").style.display="none";document.getElementById("result-img").src="";document.getElementById("dim-chart").innerHTML="";document.getElementById("btn-compare").style.display="none";document.querySelector(".batch-links")?.remove();closeComparisonModal()}
+
+// ===== 多维条形图 =====
+function renderDimChart(analysis){
+  const c=document.getElementById("dim-chart");c.innerHTML=""
+  analysis.forEach(item=>{
+    if(item.key==="overall")return
+    const pct=(item.value/10*100).toFixed(0)
+    const div=document.createElement("div");div.className="dim-item"
+    div.innerHTML=`<div class="dim-row"><div class="dim-icon">${item.icon||""}</div><div class="dim-label">${item.label}</div><div class="dim-bar-bg"><div class="dim-bar" style="width:${pct}%;background:${item.color}"><span class="dim-bar-val">${item.value.toFixed(1)}</span></div></div></div><div class="dim-advice">${item.advice||""}</div>`
+    c.appendChild(div)
+  })
+}
+
+// ===== 案例对比渲染 =====
+const DIM_COLORS={overall:"#1a73e8",brightness:"#f9a825",colorfulness:"#e040fb",sharpness:"#43a047",contrast:"#fb8c00",composition:"#5c6bc0"}
+
+function renderCaseComparisons(comparisons){
+  lastComparisons = comparisons
+  const keys=Object.keys(comparisons)
+  const btn=document.getElementById("btn-compare")
+  if(!keys.length){btn.style.display="none";return}
+  btn.style.display="inline-block"
+}
+
+function loadComparisonImg(encoded){
+  const path=decodeURIComponent(encoded)
+  document.getElementById("single-path").value=path
+  updatePreview()
+  closeComparisonModal()
+}
+
+// ===== 案例对比模态框 =====
+function showComparisonModal(){
+  const modal=document.getElementById("modal-compare")
+  const content=document.getElementById("modal-compare-content")
+  content.innerHTML=""
+  const keys=Object.keys(lastComparisons||{})
+  if(!keys.length)return
+  keys.forEach(dim=>{
+    const comp=lastComparisons[dim]
+    const color=DIM_COLORS[dim]||"#999"
+    let html=`<div class="modal-comp-section">
+      <div class="modal-comp-title"><span class="comp-badge" style="background:${color}">${comp.label}</span> 你的评分: ${comp.score.toFixed(1)} — 参考优秀案例</div>
+      <div class="modal-comp-desc">点击案例图可将其加载到检测框进行对比</div>
+      <div class="modal-comp-grid">`
+    comp.examples.forEach(ex=>{
+      html+=`<div class="modal-comp-card" onclick="loadComparisonImg('${encodeURIComponent(ex.path)}')">
+        <img src="/api/image?path=${encodeURIComponent(ex.path)}" alt="" loading="lazy">
+        <div class="modal-score">${ex.score.toFixed(1)}</div>
+        <div class="modal-name">${ex.name||''}</div>
+      </div>`
+    })
+    html+=`</div></div>`
+    content.innerHTML+=html
+  })
+  modal.classList.add("show")
+  document.body.style.overflow="hidden"
+}
+
+function closeComparisonModal(){
+  document.getElementById("modal-compare").classList.remove("show")
+  document.body.style.overflow=""
+}
+
+function previewCase(encoded){
+  const path=decodeURIComponent(encoded)
+  document.getElementById("single-path").value=path
+  switchPage("predict")
+  switchPredictMode("single")
+  updatePreview()
+}
+
+// ===== 历史 =====
+async function loadHistory(){
+  const content=document.getElementById("history-content")
+  try{
+    const res=await fetch("/api/history");const d=await res.json()
+    if(!d.ok||!d.data||d.data.length===0){content.innerHTML='<div class="history-empty">暂无检测记录</div>';return}
+    let html=`<table class="history-table"><thead><tr><th>预览</th><th>图片</th><th>评分</th><th>时间</th></tr></thead><tbody>`
+    d.data.slice().reverse().forEach(item=>{
+      const imgSrc=item.image?"/api/image?path="+encodeURIComponent(item.image):""
+      html+=`<tr onclick="previewCase('${encodeURIComponent(item.image||"")}')" style="cursor:pointer"><td>${imgSrc?'<img class="history-img" src="'+imgSrc+'" alt="">':'-'}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.name||Path(item.image)}</td><td class="history-score">${item.score!==null&&item.score!==undefined?item.score.toFixed(2):'-'}</td><td class="history-time">${item.time||''}</td></tr>`
+    })
+    html+=`</tbody></table>`
+    if(d.data.length>=200) html+='<div class="history-more">仅显示最近 200 条记录</div>'
+    content.innerHTML=html
+  }catch(e){content.innerHTML='<div class="history-empty">加载失败: '+e.message+'</div>'}
+}
+
+async function clearHistory(){
+  if(!confirm("确定清空所有检测记录？"))return
+  await fetch("/api/history/clear",{method:"POST"})
+  document.getElementById("history-content").innerHTML='<div class="history-empty">暂无检测记录</div>'
+}
+
+function Path(p){try{return p.split(/[/\\]/).pop()}catch(e){return p||""}}
+</script>
+</body>
+</html>

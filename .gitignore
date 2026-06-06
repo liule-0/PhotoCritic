@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project data
+checkpoints/
+outputs/
+uploads/
+AVA Datasets/
+
+# Logs
+*.log
+
+# History data
+prediction_history.json
+detection_history.json
